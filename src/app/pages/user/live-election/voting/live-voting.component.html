@@ -1,0 +1,55 @@
+<div class="min-h-screen bg-slate-50 p-4">
+  <!-- Header -->
+  <header class="bg-rose-600 text-white p-4 rounded-lg shadow-md mb-4">
+    <button (click)="goBack()" class="mb-4 text-rose-100 font-bold text-lg lg:text-xl uppercase outline-none">
+      ← Back
+    </button>
+    <h1 class="text-xl lg:text-2xl font-black uppercase">{{ constituencyName }}</h1>
+    <p class="text-lg lg:text-xl font-bold text-rose-200 mt-1 uppercase">{{ electionName }}</p>
+  </header>
+
+  <!-- Success Message -->
+  <div *ngIf="showSuccess" class="bg-emerald-500 text-white p-4 rounded-lg shadow-md mb-4 flex items-center gap-4">
+    <div class="h-10 w-10 bg-white/20 rounded-full flex items-center justify-center text-xl">✓</div>
+    <div>
+      <p class="font-black text-lg lg:text-xl uppercase tracking-wider">Vote Submitted!</p>
+      <p class="text-lg lg:text-xl font-bold opacity-90">Thank you for participating.</p>
+    </div>
+  </div>
+
+  <!-- Instructions -->
+  <div class="bg-white rounded-lg shadow-md p-4 mb-4 flex items-center gap-4 border border-slate-100">
+    <div class="h-8 w-8 bg-rose-50 text-rose-600 rounded-lg flex items-center justify-center font-black text-xl">!</div>
+    <p class="text-lg lg:text-xl font-bold text-slate-500 uppercase tracking-tight">You can only vote <span class="text-rose-600">once</span>.</p>
+  </div>
+
+  <!-- Candidate Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div *ngFor="let candidate of candidates" 
+         class="bg-white rounded-lg shadow-md p-4 flex flex-col border border-slate-100"
+         [class.opacity-50]="hasVoted && selectedCandidateId !== candidate.id"
+         [class.ring-4]="selectedCandidateId === candidate.id"
+         [class.ring-emerald-500]="selectedCandidateId === candidate.id">
+      
+      <div class="flex items-center gap-4 mb-4">
+        <img [src]="candidate.image" [alt]="candidate.name" class="h-20 w-20 rounded-lg object-cover bg-slate-50 border-2 border-slate-100">
+        <div>
+          <h3 class="text-lg lg:text-xl font-black text-slate-900 uppercase leading-tight">{{ candidate.name }}</h3>
+          <p class="text-lg lg:text-xl font-bold text-rose-600 mt-1 uppercase">{{ candidate.party }}</p>
+          <p class="text-lg lg:text-xl font-bold text-slate-400 uppercase">Age: {{ candidate.age }}</p>
+        </div>
+      </div>
+
+      <div class="mt-auto pt-4 border-t border-slate-50">
+        <button 
+          (click)="castVote(candidate.id)"
+          [disabled]="hasVoted"
+          class="w-full py-3 rounded-md font-black text-lg lg:text-xl uppercase tracking-wider transition-none flex items-center justify-center gap-2"
+          [class]="selectedCandidateId === candidate.id ? 'bg-emerald-500 text-white' : (hasVoted ? 'bg-slate-100 text-slate-300' : 'bg-rose-500 text-white')">
+          <span *ngIf="selectedCandidateId === candidate.id">Voted ✓</span>
+          <span *ngIf="selectedCandidateId !== candidate.id">Cast Vote</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

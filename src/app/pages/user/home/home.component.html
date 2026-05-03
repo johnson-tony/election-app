@@ -1,0 +1,31 @@
+<main class="min-h-screen bg-rose-50 text-slate-950 p-4 flex items-center justify-center">
+  <div class="w-full max-w-lg">
+    <header class="text-center mb-4">
+      <p class="text-lg lg:text-xl text-rose-600 font-bold uppercase">Welcome</p>
+      <h1 class="text-xl lg:text-2xl font-black text-rose-700 uppercase">Election App</h1>
+      <p class="text-lg lg:text-xl text-slate-600 mt-2">Clean dashboard for live elections and past results.</p>
+    </header>
+
+    <div class="grid gap-4">
+      <article class="bg-white rounded-lg shadow-md p-4">
+        <div class="mb-4">
+          <h2 class="text-lg lg:text-xl font-black text-rose-700 uppercase">Live Elections</h2>
+          <p class="text-lg lg:text-xl text-slate-600">View current ongoing elections</p>
+        </div>
+        <a routerLink="/live" class="inline-flex w-full items-center justify-center rounded-md bg-rose-500 px-4 py-2 text-white text-lg lg:text-xl font-black uppercase">
+          Enter
+        </a>
+      </article>
+
+      <article class="bg-white rounded-lg shadow-md p-4">
+        <div class="mb-4">
+          <h2 class="text-lg lg:text-xl font-black text-rose-700 uppercase">Election Archive</h2>
+          <p class="text-lg lg:text-xl text-slate-600">View detailed historical results</p>
+        </div>
+        <a routerLink="/past-results" class="inline-flex w-full items-center justify-center rounded-md bg-rose-500 px-4 py-2 text-white text-lg lg:text-xl font-black uppercase">
+          Enter
+        </a>
+      </article>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,49 @@
+<div class="min-h-screen bg-slate-50 p-4">
+  <header class="bg-rose-600 text-white p-4 rounded-lg shadow-md mb-4 text-center">
+    <h1 class="text-xl lg:text-2xl font-black uppercase tracking-tight">Election Results</h1>
+    <p class="text-lg lg:text-xl font-bold opacity-90 mt-1 uppercase">Poll Outcomes</p>
+  </header>
+
+  <!-- Filter Section -->
+  <div class="bg-white rounded-lg shadow-md p-4 mb-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 border border-slate-100">
+    <div>
+      <p class="text-lg lg:text-xl font-black text-slate-400 uppercase tracking-widest mb-1">State</p>
+      <select [(ngModel)]="selectedState" (change)="onFilterChange()" class="w-full bg-slate-50 border border-slate-200 rounded-md px-4 py-2 text-lg lg:text-xl font-bold outline-none focus:ring-2 focus:ring-rose-500">
+        <option value="">All States</option>
+        <option *ngFor="let state of uniqueStates" [value]="state">{{ state }}</option>
+      </select>
+    </div>
+    <div>
+      <p class="text-lg lg:text-xl font-black text-slate-400 uppercase tracking-widest mb-1">Year</p>
+      <select [(ngModel)]="selectedYear" (change)="onFilterChange()" class="w-full bg-slate-50 border border-slate-200 rounded-md px-4 py-2 text-lg lg:text-xl font-bold outline-none focus:ring-2 focus:ring-rose-500">
+        <option value="">All Years</option>
+        <option *ngFor="let year of uniqueYears" [value]="year">{{ year }}</option>
+      </select>
+    </div>
+    <div>
+      <p class="text-lg lg:text-xl font-black text-slate-400 uppercase tracking-widest mb-1">Search Name</p>
+      <input type="text" [(ngModel)]="nameSearch" (input)="onFilterChange()" placeholder="Search..." class="w-full bg-slate-50 border border-slate-200 rounded-md px-4 py-2 text-lg lg:text-xl font-bold outline-none focus:ring-2 focus:ring-rose-500">
+    </div>
+  </div>
+
+  <!-- Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div *ngIf="filteredElections.length === 0" class="col-span-full p-4 text-center bg-white rounded-lg shadow-md">
+      <p class="text-lg lg:text-xl font-bold text-slate-900 uppercase uppercase">No results found</p>
+    </div>
+
+    <article *ngFor="let election of filteredElections" class="bg-white rounded-lg shadow-md p-4 border border-slate-100 flex flex-col">
+      <div class="flex justify-between items-start mb-4">
+        <span class="px-2 py-1 bg-green-50 text-green-700 text-lg lg:text-xl font-black uppercase rounded-md border border-green-100">{{ election.status }}</span>
+        <span class="px-2 py-1 bg-slate-50 text-slate-400 text-lg lg:text-xl font-black uppercase rounded-md border border-slate-100">{{ election.type }}</span>
+      </div>
+
+      <h2 class="text-lg lg:text-xl font-black text-slate-900 uppercase mb-2">{{ election.title }}</h2>
+      <p class="text-lg lg:text-xl font-bold text-slate-400 uppercase mb-4">{{ election.state }} • {{ election.year }}</p>
+
+      <a [routerLink]="['/result-detail', election.title]" class="mt-auto inline-flex w-full items-center justify-center rounded-md bg-rose-500 px-4 py-2 text-white text-lg lg:text-xl font-black uppercase tracking-wider">
+        View Results
+      </a>
+    </article>
+  </div>
+</div>

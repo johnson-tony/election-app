@@ -1,0 +1,49 @@
+<main class="min-h-screen bg-rose-50 flex items-center justify-center p-4">
+  <div class="w-full max-w-md">
+    <div class="bg-white rounded-lg shadow-md p-4 border border-rose-100">
+      <header class="text-center mb-4">
+        <div class="h-16 w-16 bg-rose-600 rounded-lg flex items-center justify-center text-white text-3xl font-black mx-auto mb-2 shadow-lg">E</div>
+        <h1 class="text-xl lg:text-2xl font-black text-slate-900 uppercase">Admin Login</h1>
+        <p class="text-lg lg:text-xl font-bold text-slate-400 uppercase">Secure Access</p>
+      </header>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-4">
+        <div *ngIf="loginError" class="bg-red-50 text-red-600 p-4 rounded-md text-lg font-bold uppercase border border-red-100">
+          {{ loginError }}
+        </div>
+
+        <div>
+          <label class="block text-lg lg:text-xl font-black text-slate-400 uppercase mb-1">Email Address</label>
+          <input 
+            type="email" 
+            formControlName="email"
+            class="w-full bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-lg lg:text-xl font-bold outline-none focus:ring-2 focus:ring-rose-500"
+            placeholder="admin@election.com"
+          >
+        </div>
+
+        <div>
+          <label class="block text-lg lg:text-xl font-black text-slate-400 uppercase mb-1">Password</label>
+          <input 
+            type="password" 
+            formControlName="password"
+            class="w-full bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-lg lg:text-xl font-bold outline-none focus:ring-2 focus:ring-rose-500"
+            placeholder="••••••••"
+          >
+        </div>
+
+        <button 
+          type="submit"
+          [disabled]="isLoading"
+          class="w-full bg-rose-500 text-white py-4 rounded-md font-black text-lg lg:text-xl uppercase tracking-widest shadow-md disabled:bg-slate-200"
+        >
+          {{ isLoading ? 'Verifying...' : 'Sign In' }}
+        </button>
+      </form>
+    </div>
+
+    <div class="mt-4 text-center">
+      <a routerLink="/" class="text-lg lg:text-xl font-bold text-rose-600 uppercase no-underline">← Back to Site</a>
+    </div>
+  </div>
+</main>

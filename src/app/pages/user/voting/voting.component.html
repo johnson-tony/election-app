@@ -1,0 +1,66 @@
+<div class="min-h-screen bg-slate-50 p-4">
+  <header class="bg-rose-600 text-white p-4 rounded-lg shadow-md mb-4 text-center">
+    <h1 class="text-xl lg:text-2xl font-black uppercase tracking-tight">Secure Voting</h1>
+    <p class="text-lg lg:text-xl font-bold opacity-90 mt-1 uppercase">Cast your choice</p>
+  </header>
+
+  <div class="max-w-lg mx-auto">
+    <div class="bg-white rounded-lg shadow-md p-4 border border-slate-100">
+      <div class="mb-4 pb-4 border-b border-slate-50">
+        <p class="text-lg lg:text-xl font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Election</p>
+        <p class="text-lg lg:text-xl font-black text-slate-900 uppercase">{{ electionName || 'Not Selected' }}</p>
+      </div>
+      <div class="mb-4 pb-4 border-b border-slate-50">
+        <p class="text-lg lg:text-xl font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Constituency</p>
+        <p class="text-lg lg:text-xl font-black text-slate-900 uppercase">{{ constituencyName || 'Not Selected' }}</p>
+      </div>
+
+      <form [formGroup]="voteForm" (ngSubmit)="onSubmit()" class="space-y-4">
+        <div>
+          <label class="block text-lg lg:text-xl font-black text-slate-400 uppercase mb-1">Full Name</label>
+          <input 
+            type="text" 
+            formControlName="voterName"
+            class="w-full bg-slate-50 border border-slate-200 rounded-md px-4 py-3 text-lg lg:text-xl font-bold outline-none focus:ring-2 focus:ring-rose-500"
+            placeholder="Enter your name"
+          >
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-lg lg:text-xl font-black text-slate-400 uppercase mb-2">Select Candidate</p>
+          <div *ngFor="let candidate of candidates" class="flex items-center">
+            <input 
+              type="radio" 
+              [id]="'candidate-' + candidate.id"
+              [value]="candidate.id"
+              formControlName="selectedCandidateId"
+              class="hidden peer"
+            >
+            <label 
+              [for]="'candidate-' + candidate.id"
+              class="w-full p-4 rounded-lg border-2 border-slate-100 bg-slate-50 flex items-center justify-between cursor-pointer peer-checked:border-rose-500 peer-checked:bg-rose-50 transition-none"
+            >
+              <div class="flex items-center gap-4">
+                <span class="text-2xl">{{ candidate.symbol }}</span>
+                <div>
+                  <p class="text-lg lg:text-xl font-black text-slate-900 uppercase leading-tight">{{ candidate.name }}</p>
+                  <p class="text-lg lg:text-xl font-bold text-rose-600 uppercase leading-tight">{{ candidate.party }}</p>
+                </div>
+              </div>
+              <div class="h-6 w-6 rounded-full border-2 border-slate-300 peer-checked:border-rose-500 flex items-center justify-center">
+                <div class="h-3 w-3 rounded-full bg-rose-500 scale-0 peer-checked:scale-100"></div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <button 
+          type="submit"
+          class="w-full bg-rose-500 text-white py-4 rounded-md font-black text-lg lg:text-xl uppercase tracking-widest shadow-md mt-4"
+        >
+          Submit Vote
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

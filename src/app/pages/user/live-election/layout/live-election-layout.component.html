@@ -1,0 +1,19 @@
+<div class="min-h-screen bg-slate-50">
+  <!-- Simplified User Header -->
+  <header class="bg-rose-600 text-white p-4 flex items-center justify-between shadow-md">
+    <div class="flex items-center gap-3">
+      <div class="h-10 w-10 bg-white rounded-lg flex items-center justify-center shadow-lg">
+        <span class="text-rose-600 text-xl font-black">🗳️</span>
+      </div>
+      <h1 class="text-lg lg:text-xl font-black uppercase">Election Portal</h1>
+    </div>
+    <nav class="flex gap-4">
+      <a routerLink="/" class="text-lg lg:text-xl font-bold text-rose-100 uppercase no-underline">Home</a>
+    </nav>
+  </header>
+
+  <!-- Page Content -->
+  <main class="p-0">
+    <router-outlet></router-outlet>
+  </main>
+</div>

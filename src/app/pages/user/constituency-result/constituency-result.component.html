@@ -1,0 +1,68 @@
+<div class="min-h-screen bg-slate-50 p-4">
+  <header class="bg-rose-600 text-white p-4 rounded-lg shadow-md mb-4">
+    <button (click)="goBack()" class="mb-4 flex items-center gap-2 text-rose-100 font-bold text-lg lg:text-xl uppercase outline-none">
+      ← Back
+    </button>
+    <div *ngIf="constituency">
+      <h1 class="text-xl lg:text-2xl font-black uppercase tracking-tight">{{ constituency.name }}</h1>
+      <p class="text-lg lg:text-xl font-bold text-rose-200 mt-1 uppercase">{{ constituency.year }} • {{ constituency.state }}</p>
+    </div>
+  </header>
+
+  <div class="bg-white rounded-lg shadow-md p-4 mb-4 grid grid-cols-2 gap-4 border border-slate-100" *ngIf="constituency">
+    <div class="text-center p-2">
+      <p class="text-lg lg:text-xl font-black text-slate-400 uppercase">Electors</p>
+      <p class="text-lg lg:text-xl font-black text-slate-900">{{ constituency.total_electors | number }}</p>
+    </div>
+    <div class="text-center p-2">
+      <p class="text-lg lg:text-xl font-black text-slate-400 uppercase">Turnout</p>
+      <p class="text-lg lg:text-xl font-black text-rose-600">{{ constituency.turnout_percentage }}%</p>
+    </div>
+  </div>
+
+  <!-- Candidate Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <article *ngFor="let candidate of constituency?.candidates" 
+             class="bg-white rounded-lg shadow-md border border-slate-100 overflow-hidden flex flex-col">
+      <div (click)="toggleCandidate(candidate)" class="p-4 cursor-pointer">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="h-12 w-12 rounded-lg flex items-center justify-center font-black text-lg lg:text-xl shadow-inner bg-slate-50 text-slate-400"
+               [class.bg-rose-500]="candidate.position === 1"
+               [class.text-white]="candidate.position === 1">
+            {{ candidate.position }}
+          </div>
+          <div>
+            <h3 class="text-lg lg:text-xl font-black text-slate-900 uppercase leading-tight">{{ candidate.candidate_name }}</h3>
+            <p class="text-lg lg:text-xl font-bold text-rose-600 uppercase">{{ candidate.party_name }}</p>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-end mb-2">
+          <p class="text-lg lg:text-xl font-black text-slate-900">{{ candidate.vote_share_percentage }}%</p>
+          <p class="text-lg lg:text-xl font-bold text-slate-400">{{ candidate.votes | number }} Votes</p>
+        </div>
+        <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-full bg-rose-500 rounded-full transition-all duration-1000" [style.width.%]="candidate.vote_share_percentage"></div>
+        </div>
+      </div>
+
+      <!-- Detail Panel -->
+      <div *ngIf="candidate.isExpanded" class="p-4 border-t border-slate-50 bg-slate-50/50">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-white p-3 rounded-lg border border-slate-100 shadow-sm text-center">
+            <p class="text-lg lg:text-xl font-black text-slate-400 uppercase">Gender</p>
+            <p class="text-lg lg:text-xl font-black text-slate-900 uppercase">{{ candidate.gender }}</p>
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-slate-100 shadow-sm text-center">
+            <p class="text-lg lg:text-xl font-black text-slate-400 uppercase">Age</p>
+            <p class="text-lg lg:text-xl font-black text-slate-900">{{ candidate.age }}</p>
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-slate-100 shadow-sm text-center col-span-2">
+            <p class="text-lg lg:text-xl font-black text-slate-400 uppercase">Victory Margin</p>
+            <p class="text-lg lg:text-xl font-black text-rose-600">+{{ candidate.margin | number }}</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>

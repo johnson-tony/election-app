@@ -1,0 +1,29 @@
+<div class="min-h-screen bg-slate-50 p-4">
+  <header class="bg-rose-600 text-white p-4 rounded-lg shadow-md mb-4">
+    <button (click)="goBack()" class="mb-4 flex items-center gap-2 text-rose-100 font-bold text-lg lg:text-xl uppercase outline-none">
+      ← Back
+    </button>
+    <div *ngIf="constituency">
+      <h1 class="text-xl lg:text-2xl font-black uppercase">{{ constituency.name }}</h1>
+      <p class="text-lg lg:text-xl font-bold text-rose-200 mt-1 uppercase">Live Poll Tracking</p>
+    </div>
+  </header>
+
+  <div class="grid gap-4">
+    <article *ngFor="let candidate of constituency?.candidates; trackBy: trackByCandidate" class="bg-white rounded-lg shadow-md p-4 border border-slate-100">
+      <div class="flex justify-between items-center mb-2">
+        <div>
+          <h3 class="text-lg lg:text-xl font-black text-slate-900 uppercase leading-none">{{ candidate.name }}</h3>
+          <p class="text-lg lg:text-xl font-bold text-rose-600 mt-1 uppercase">{{ candidate.party }}</p>
+        </div>
+        <div class="text-right">
+          <p class="text-xl lg:text-2xl font-black text-slate-900 leading-none">{{ candidate.percentage }}%</p>
+          <p class="text-lg lg:text-xl font-bold text-slate-400 uppercase mt-1">{{ candidate.votes | number }} Votes</p>
+        </div>
+      </div>
+      <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+        <div class="h-full bg-rose-500 rounded-full transition-all duration-1000" [style.width.%]="candidate.percentage"></div>
+      </div>
+    </article>
+  </div>
+</div>

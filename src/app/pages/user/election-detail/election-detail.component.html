@@ -1,0 +1,48 @@
+<div class="min-h-screen bg-slate-50 p-4">
+  <!-- Dynamic Header -->
+  <header class="bg-rose-600 text-white p-4 rounded-lg shadow-md mb-4">
+    <button (click)="goBack()" class="mb-4 text-rose-100 font-bold text-lg lg:text-xl uppercase outline-none">
+      ← Back
+    </button>
+    <div *ngIf="election">
+      <h1 class="text-xl lg:text-2xl font-black uppercase">{{ election.title }}</h1>
+      <p class="text-lg lg:text-xl font-bold text-rose-200 mt-1 uppercase">{{ election.state }} • {{ election.year }}</p>
+    </div>
+  </header>
+
+  <!-- Filter Section -->
+  <div class="bg-white rounded-lg shadow-md p-4 mb-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+    <input 
+      type="text" 
+      [(ngModel)]="searchTerm" 
+      (input)="onSearchChange()"
+      placeholder="Search constituency..." 
+      class="w-full bg-slate-50 border border-slate-200 rounded-md px-4 py-2 text-lg lg:text-xl font-bold outline-none focus:ring-2 focus:ring-rose-500"
+    >
+    <select 
+      [(ngModel)]="selectedDistrict" 
+      (change)="onDistrictChange()"
+      class="w-full bg-slate-50 border border-slate-200 rounded-md px-4 py-2 text-lg lg:text-xl font-bold outline-none focus:ring-2 focus:ring-rose-500"
+    >
+      <option value="">All Districts</option>
+      <option *ngFor="let district of uniqueDistricts" [value]="district">{{ district }}</option>
+    </select>
+  </div>
+
+  <!-- Constituency Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div *ngIf="filteredConstituencies.length === 0" class="col-span-full p-4 text-center bg-white rounded-lg shadow-md">
+      <p class="text-lg lg:text-xl font-bold text-slate-900 uppercase">No constituencies found</p>
+    </div>
+
+    <a *ngFor="let cons of filteredConstituencies" 
+       [routerLink]="['/live/election', election?.title, 'constituency', cons.name]"
+       class="bg-white rounded-lg shadow-md p-4 flex items-center justify-between no-underline border border-slate-100">
+      <div>
+        <h3 class="text-lg lg:text-xl font-black text-slate-900 uppercase leading-tight">{{ cons.name }}</h3>
+        <p class="text-lg lg:text-xl font-bold text-slate-400 mt-1 uppercase">{{ cons.district }} • {{ cons.type }}</p>
+      </div>
+      <span class="text-rose-500 text-2xl font-black">→</span>
+    </a>
+  </div>
+</div>

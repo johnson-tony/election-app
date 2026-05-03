@@ -1,0 +1,61 @@
+<div class="p-4">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+    <h1 class="text-xl lg:text-2xl font-black text-slate-900 uppercase">Candidates</h1>
+    <button (click)="openAddModal()" class="bg-rose-500 text-white px-4 py-2 rounded-md text-lg lg:text-xl font-black uppercase">
+      + New Candidate
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <article *ngFor="let candidate of candidates; trackBy: trackByCandidate" class="bg-white rounded-lg shadow-md p-4 border border-slate-100 flex flex-col">
+      <div class="flex items-center gap-4 mb-4">
+        <img [src]="candidate.image_url" alt="{{ candidate.name }}" class="h-16 w-16 rounded-lg object-cover bg-slate-50 border border-slate-100">
+        <div>
+          <h2 class="text-lg lg:text-xl font-black text-slate-900 uppercase leading-tight">{{ candidate.name }}</h2>
+          <p class="text-lg lg:text-xl font-bold text-rose-600 uppercase">{{ getPartyName(candidate.party_id) }}</p>
+        </div>
+      </div>
+      
+      <p class="text-lg lg:text-xl font-bold text-slate-400 uppercase mb-4">
+        {{ getConstituencyName(candidate.constituency_id) }}
+      </p>
+
+      <div class="mt-auto grid grid-cols-2 gap-4 border-t border-slate-50 pt-4">
+        <button (click)="openEditModal(candidate)" class="bg-slate-100 text-slate-700 py-2 rounded-md font-black text-lg lg:text-xl uppercase">Edit</button>
+        <button (click)="deleteCandidate(candidate)" class="bg-red-50 text-red-600 py-2 rounded-md font-black text-lg lg:text-xl uppercase">Delete</button>
+      </div>
+    </article>
+  </div>
+
+  <div *ngIf="showModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60">
+    <div class="bg-white rounded-lg shadow-md w-full max-w-lg border border-slate-200">
+      <header class="p-4 border-b border-slate-100 flex justify-between items-center">
+        <h3 class="text-xl lg:text-2xl font-black text-slate-900 uppercase">{{ isEditing ? 'Edit' : 'New' }} Candidate</h3>
+        <button (click)="closeModal()" class="text-slate-400 text-3xl font-black">&times;</button>
+      </header>
+
+      <form [formGroup]="candidateForm" (ngSubmit)="saveCandidate()" class="p-4 space-y-4">
+        <div>
+          <label class="block text-lg lg:text-xl font-black text-slate-400 uppercase mb-1">Name</label>
+          <input type="text" formControlName="name" class="w-full bg-slate-50 border border-slate-200 rounded-md px-4 py-2 text-lg lg:text-xl font-bold outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-lg lg:text-xl font-black text-slate-400 uppercase mb-1">Party</label>
+            <select formControlName="party_id" class="w-full bg-slate-50 border border-slate-200 rounded-md px-4 py-2 text-lg lg:text-xl font-bold outline-none">
+              <option *ngFor="let p of parties" [value]="p.id">{{ p.name }}</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-lg lg:text-xl font-black text-slate-400 uppercase mb-1">Age</label>
+            <input type="number" formControlName="age" class="w-full bg-slate-50 border border-slate-200 rounded-md px-4 py-2 text-lg lg:text-xl font-bold outline-none">
+          </div>
+        </div>
+        <div class="flex gap-4 mt-4">
+          <button type="button" (click)="closeModal()" class="flex-1 py-3 rounded-md font-black text-lg lg:text-xl uppercase bg-slate-100 text-slate-600">Cancel</button>
+          <button type="submit" class="flex-1 py-3 rounded-md font-black text-lg lg:text-xl uppercase bg-rose-500 text-white">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
